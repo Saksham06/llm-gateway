@@ -1,0 +1,11 @@
+services:
+  lab:
+    build: .
+    environment:
+      PRIMARY_URL: http://127.0.0.1:9/v1/chat/completions
+      FALLBACK_URL: http://ollama:11434/v1/chat/completions
+      LAB_TOKEN: local-demo-only
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama
